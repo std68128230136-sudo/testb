@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดต่อผู้ดูแลระบบ | OTOP อยุธยา</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">OTOP อยุธยา</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="products.html">สินค้า</a></li>
+      <li><a href="contact.html" class="active">ติดต่อผู้ดูแล</a></li>
+      <li><a href="cart.html">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contact">
+  <h2>ติดต่อผู้ดูแลระบบ</h2>
+  <p>หากคุณมีคำถาม ข้อเสนอแนะ หรือปัญหาในการใช้งานเว็บไซต์ กรุณากรอกแบบฟอร์มด้านล่าง</p>
+
+  <form id="contact-form">
+    <label for="name">ชื่อของคุณ</label>
+    <input type="text" id="name" name="name" placeholder="กรอกชื่อของคุณ" required>
+
+    <label for="email">อีเมล</label>
+    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+    <label for="message">ข้อความ</label>
+    <textarea id="message" name="message" rows="5" placeholder="พิมพ์ข้อความที่ต้องการส่ง..." required></textarea>
+
+    <button type="submit">ส่งข้อความ</button>
+  </form>
+
+  <div id="form-response" class="hidden"></div>
+</section>
+
+<script src="app.js"></script>
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  // จำลองการส่งข้อมูล
+  document.getElementById("form-response").classList.remove("hidden");
+  document.getElementById("form-response").textContent = 
+    "ขอบคุณคุณ " + name + " ที่ติดต่อเรา เราจะตอบกลับไปที่ " + email + " โดยเร็วที่สุด!";
+  
+  this.reset();
+});
+</script>
+
+</body>
+</html>

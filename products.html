@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สินค้า OTOP อยุธยา</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">OTOP อยุธยา</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="products.html" class="active">สินค้า</a></li>
+      <li><a href="contact.html">ติดต่อผู้ดูแล</a></li>
+      <li><a href="cart.html">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="products-grid" id="products-grid"></section>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+  const productsGrid = document.getElementById("products-grid");
+  products.forEach(p=>{
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <a href="product-detail.html?product=${p.id}">
+        <img src="${p.images[0]}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>ราคา: ${p.price} บาท</p>
+      </a>
+      <button onclick="addToCart('${p.name}',${p.price})">สั่งซื้อ</button>
+    `;
+    productsGrid.appendChild(card);
+  });
+});
+</script>
+</body>
+</html>

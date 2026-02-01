@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายละเอียดสินค้า</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">OTOP อยุธยา</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="products.html">สินค้า</a></li>
+      <li><a href="contact.html">ติดต่อผู้ดูแล</a></li>
+      <li><a href="cart.html">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="product-detail">
+  <div class="product-slideshow">
+    <img id="main-image" src="" alt="">
+    <div class="thumbnails"></div>
+  </div>
+  <div class="details">
+    <h2></h2>
+    <p class="price"></p>
+    <p class="description"></p>
+    <ul class="additional-info"></ul>
+    <button>สั่งซื้อ</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", loadProductDetail);
+</script>
+</body>
+</html>
